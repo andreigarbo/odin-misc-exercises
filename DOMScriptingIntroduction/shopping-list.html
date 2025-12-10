@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping list example</title>
+    <style>
+      li {
+        margin-bottom: 10px;
+      }
+
+      li button {
+        font-size: 12px;
+        margin-left: 20px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>My shopping list</h1>
+
+    <form>
+      <label for="item">Enter a new item:</label>
+      <input type="text" name="item" id="item">
+      <button>Add item</button>
+    </form>
+
+    <ul>
+
+    </ul>
+
+    <script>
+
+        function buttonWasClicked(event) {
+            event.preventDefault();
+
+            inputField = document.querySelector("input");
+
+            let currentInputValue = inputField.value;
+
+            if (currentInputValue.trim() == "")
+                return; 
+
+            inputField.textContent = "";
+
+            let list = document.querySelector("ul");
+
+            let newElementListItem = document.createElement("li");
+            let newElementSpan = document.createElement("span");
+            let newElementButton = document.createElement("button");
+
+            newElementListItem.appendChild(newElementSpan);
+            newElementListItem.appendChild(newElementButton);
+
+            newElementSpan.textContent = currentInputValue;
+            newElementButton.textContent = "delete";
+
+            newElementButton.addEventListener('click', (event) => {
+                let listItem = event.target.parentNode;
+                listItem.remove();
+            });
+
+            inputField.value = "";
+            list.appendChild(newElementListItem);
+            inputField.focus();
+        }
+
+        listElement = document.querySelector("ul");
+        inputField = document.querySelector("input");
+        button = document.querySelector("button");
+
+        button.addEventListener('click', buttonWasClicked);
+
+    </script>
+  </body>
+</html>

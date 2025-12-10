@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function add7(number) {
+            return number + 7
+        }
+        console.log( add7(10) )
+
+        function multiply(numberOne, numberTwo) {
+            return numberOne * numberTwo
+        }
+        console.log( multiply(2,3) )
+
+        function capitalize(myString) {
+            let myLowercaseString = myString.toLowerCase()
+            return myLowercaseString[0].toUpperCase() + myLowercaseString.substring(1, myLowercaseString.length)
+        }
+        console.log( capitalize("aBcD") )
+
+        function lastLetter(myString){
+            return myString.at(myString.length - 1)
+        }
+        console.log( lastLetter("abcd") )
+    </script>
+</body>
+</html>
